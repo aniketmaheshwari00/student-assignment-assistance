@@ -1,0 +1,30 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Payment Assignments{% endblock %}
+{% block heading %}Payment assignments{% endblock %}
+{% block subheading %}Assignments that have a payment record.{% endblock %}
+{% block header_actions %}<a href="/adminhome/assignmentstatus/" class="btn btn-ghost"><i class="fa fa-angle-left mr-1"></i> All stages</a>{% endblock %}
+
+{% block content %}
+<div class="card table-card"><div class="table-wrap">
+<table class="data">
+  <thead><tr><th>No.</th><th>Title</th><th>Submitted by</th><th>Target date</th><th>File</th><th class="text-right">Action</th></tr></thead>
+  <tbody>
+  {% for x in res %}
+    <tr>
+      <td class="cell-muted">#{{ x.assignmentno }}</td>
+      <td><strong>{{ x.assigntitle }}</strong></td>
+      <td>{{ x.emailid }}</td>
+      <td>{{ x.targetdate }}</td>
+      <td>
+        <span class="file-chip"><i class="fa fa-paperclip"></i>{{ x.assignfile }}</span>
+        <a href="/adminhome/download_assignment/{{ x.assignmentno }}/" class="btn btn-soft btn-sm ml-1"><i class="fa fa-download"></i></a>
+      </td>
+      <td class="text-right"><a href="/adminhome/editassignment/?temp={{ x.assignmentno }}" class="btn btn-primary btn-sm">Select</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6"><div class="empty"><i class="fa fa-credit-card"></i>Nothing here yet.</div></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div></div>
+{% endblock %}

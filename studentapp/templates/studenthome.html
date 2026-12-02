@@ -1,0 +1,37 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Student Dashboard{% endblock %}
+{% block heading %}Hello, {{ fullname }}{% endblock %}
+{% block subheading %}Submit assignments, pay and download your solutions.{% endblock %}
+{% block header_actions %}<a href="/studenthome/addassignment/" class="btn btn-primary"><i class="fa fa-plus mr-1"></i> New assignment</a>{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-4 mb-4">
+    <div class="card h-100"><div class="card-body text-center">
+      <span class="avatar avatar-lg mb-3">{{ fullname|slice:":1"|upper }}</span>
+      <h4 class="mb-1">{{ fullname }}</h4>
+      <span class="pill pill-info text-capitalize">{{ role }}</span>
+      <div class="text-left mt-4">
+        <div class="kv"><span>Email</span><span>{{ emailid }}</span></div>
+        <div class="kv"><span>Mobile</span><span>{{ mobile }}</span></div>
+      </div>
+      <a href="/studenthome/studentprofile/" class="btn btn-soft btn-block mt-3"><i class="fa fa-pencil mr-1"></i> Edit profile</a>
+    </div></div>
+  </div>
+
+  <div class="col-lg-8"><div class="row">
+    <div class="col-sm-6 mb-4"><a class="tile" href="/studenthome/addassignment/">
+      <div class="ico ico-indigo"><i class="fa fa-upload"></i></div>
+      <h5>Add assignment</h5><p>Upload a new assignment with remarks and a target date.</p><div class="go">Open <i class="fa fa-angle-right"></i></div></a></div>
+    <div class="col-sm-6 mb-4"><a class="tile" href="/studenthome/assignmentlist2/">
+      <div class="ico ico-green"><i class="fa fa-tasks"></i></div>
+      <h5>Assignment status</h5><p>See approvals, charges and pay for approved work.</p><div class="go">View <i class="fa fa-angle-right"></i></div></a></div>
+    <div class="col-sm-6 mb-4"><a class="tile" href="/studenthome/sendassignmentlist1/">
+      <div class="ico ico-cyan"><i class="fa fa-download"></i></div>
+      <h5>Solutions</h5><p>Completed solutions that were sent to you.</p><div class="go">Open <i class="fa fa-angle-right"></i></div></a></div>
+    <div class="col-sm-6 mb-4"><a class="tile" href="/studenthome/paymenthistory/">
+      <div class="ico ico-amber"><i class="fa fa-history"></i></div>
+      <h5>Payment history</h5><p>Every payment you have made.</p><div class="go">Check <i class="fa fa-angle-right"></i></div></a></div>
+  </div></div>
+</div>
+{% endblock %}

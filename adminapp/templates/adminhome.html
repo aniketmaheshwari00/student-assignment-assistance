@@ -1,0 +1,54 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block heading %}Admin Dashboard{% endblock %}
+{% block subheading %}Manage users and move assignments through every stage.{% endblock %}
+
+{% block content %}
+<div class="row">
+  <!-- profile -->
+  <div class="col-lg-4 mb-4">
+    <div class="card h-100">
+      <div class="card-body text-center">
+        <span class="avatar avatar-lg mb-3">{{ fullname|slice:":1"|upper }}</span>
+        <h4 class="mb-1">{{ fullname }}</h4>
+        <span class="pill pill-info text-capitalize">{{ role }}</span>
+        <div class="text-left mt-4">
+          <div class="kv"><span>Email</span><span>{{ emailid }}</span></div>
+          <div class="kv"><span>Mobile</span><span>{{ mobile }}</span></div>
+        </div>
+        <a href="/adminhome/adminprofile/" class="btn btn-soft btn-block mt-3"><i class="fa fa-pencil mr-1"></i> Edit profile</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- tiles -->
+  <div class="col-lg-8">
+    <div class="row">
+      <div class="col-sm-6 mb-4">
+        <a class="tile" href="/adminhome/manageuser/">
+          <div class="ico ico-indigo"><i class="fa fa-users"></i></div>
+          <h5>Manage students</h5><p>Activate or block student accounts.</p><div class="go">Open <i class="fa fa-angle-right"></i></div>
+        </a>
+      </div>
+      <div class="col-sm-6 mb-4">
+        <a class="tile" href="/adminhome/addfaculty/">
+          <div class="ico ico-green"><i class="fa fa-user-plus"></i></div>
+          <h5>Add faculty</h5><p>Register a new faculty member.</p><div class="go">Add <i class="fa fa-angle-right"></i></div>
+        </a>
+      </div>
+      <div class="col-sm-6 mb-4">
+        <a class="tile" href="/adminhome/facultylist/">
+          <div class="ico ico-amber"><i class="fa fa-id-badge"></i></div>
+          <h5>Faculty list</h5><p>View faculty details and block access.</p><div class="go">View <i class="fa fa-angle-right"></i></div>
+        </a>
+      </div>
+      <div class="col-sm-6 mb-4">
+        <a class="tile" href="/adminhome/assignmentstatus/">
+          <div class="ico ico-rose"><i class="fa fa-tasks"></i></div>
+          <h5>Assignment status</h5><p>Review, assign and send assignments.</p><div class="go">Check <i class="fa fa-angle-right"></i></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

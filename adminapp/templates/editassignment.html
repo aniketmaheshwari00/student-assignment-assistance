@@ -1,0 +1,68 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Review Assignment{% endblock %}
+{% block heading %}Review assignment{% endblock %}
+{% block subheading %}Approve with charges, or reject with a remark.{% endblock %}
+{% block header_actions %}<a href="/adminhome/assignmentlist1/" class="btn btn-ghost"><i class="fa fa-angle-left mr-1"></i> Back to list</a>{% endblock %}
+
+{% block content %}
+{% for x in res %}
+<div class="card" style="max-width:760px">
+  <div class="card-header"><h5>#{{ x.assignmentno }} &middot; {{ x.assigntitle }}</h5></div>
+  <div class="card-body">
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="sno_id" value="{{ x.sno_id }}">
+      <input type="hidden" name="assignmentno" value="{{ x.assignmentno }}">
+      <input type="hidden" name="assigntitle" value="{{ x.assigntitle }}">
+
+      <div class="detail-grid">
+        <div class="form-group"><label>Student email</label>
+          <input type="text" class="form-control" name="studentemail" value="{{ x.emailid }}" readonly></div>
+        <div class="form-group"><label>Target date</label>
+          <input type="text" class="form-control" name="targetdate" value="{{ x.targetdate }}" readonly></div>
+      </div>
+
+      <div class="form-group">
+        <label>Decision</label>
+        <div class="d-flex flex-wrap" style="gap:.75rem">
+          <label class="btn btn-ghost mb-0" style="cursor:pointer"><input type="radio" name="approvereject" value="Approve" required> &nbsp;<i class="fa fa-check text-success"></i> Approve</label>
+          <label class="btn btn-ghost mb-0" style="cursor:pointer"><input type="radio" name="approvereject" value="Reject"> &nbsp;<i class="fa fa-times text-danger"></i> Reject</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="charges">Charges (₹)</label>
+        <input type="number" min="0" class="form-control" id="charges" name="charges" placeholder="e.g. 500" required>
+        <small class="text-muted">Enter 0 when rejecting.</small>
+      </div>
+
+      <div class="form-group">
+        <label for="remark">Remarks</label>
+        <input type="text" class="form-control" id="remark" name="remark" maxlength="100" placeholder="Short note for the student">
+      </div>
+
+      <button type="submit" class="btn btn-primary"><i class="fa fa-save mr-1"></i> Save decision</button>
+    </form>
+  </div>
+</div>
+{% empty %}
+<div class="card" style="max-width:560px"><div class="card-body text-center py-5">
+  <span class="pill pill-ok mb-3"><i class="fa fa-check"></i> Done</span>
+  <h4>Nothing left to review here</h4>
+  <p class="cell-muted">Your decision was saved, or this assignment is no longer pending.</p>
+  <a href="/adminhome/assignmentlist1/" class="btn btn-primary">Back to new assignments</a>
+</div></div>
+{% endfor %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // When "Reject" is chosen and charges are empty, default them to 0 (the model needs a number).
+  document.querySelectorAll('input[name="approvereject"]').forEach(function(r){
+    r.addEventListener('change', function(){
+      var c=document.getElementById('charges');
+      if(this.value==='Reject' && !c.value){ c.value=0; }
+    });
+  });
+</script>
+{% endblock %}

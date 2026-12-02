@@ -1,0 +1,35 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Assign to Faculty{% endblock %}
+{% block heading %}Assign to faculty{% endblock %}
+{% block subheading %}Choose who will solve this assignment.{% endblock %}
+{% block header_actions %}<a href="/adminhome/paidassignment/" class="btn btn-ghost"><i class="fa fa-angle-left mr-1"></i> Back to list</a>{% endblock %}
+
+{% block content %}
+{% for x in res %}
+<div class="card" style="max-width:560px">
+  <div class="card-header"><h5>Task assignment</h5></div>
+  <div class="card-body">
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-group"><label>Assignment no.</label>
+        <input type="text" class="form-control" name="assignmentno" value="{{ x.assignmentno }}" readonly></div>
+      <div class="form-group"><label>Assignment title</label>
+        <input type="text" class="form-control" name="assigntitle" value="{{ x.assigntitle }}" readonly></div>
+      <div class="form-group"><label for="facultyname">Faculty</label>
+        <select class="form-control" id="facultyname" name="facultyname" required>
+          <option value="">Select faculty</option>
+          <option value="Ekta Jain">Ekta Jain</option>
+          <option value="Hemant Sharma">Hemant Sharma</option>
+        </select></div>
+      <button type="submit" class="btn btn-primary"><i class="fa fa-user-plus mr-1"></i> Assign task</button>
+    </form>
+  </div>
+</div>
+{% empty %}
+<div class="card" style="max-width:560px"><div class="card-body text-center py-5">
+  <h4>Nothing to assign</h4>
+  <p class="cell-muted">This assignment was already assigned or is not paid yet.</p>
+  <a href="/adminhome/paidassignment/" class="btn btn-primary">Back to paid assignments</a>
+</div></div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Assignment Status{% endblock %}
+{% block heading %}Assignment status{% endblock %}
+{% block subheading %}Approved assignments can be paid for here.{% endblock %}
+
+{% block content %}
+<div class="card table-card"><div class="table-wrap">
+<table class="data">
+  <thead><tr><th>No.</th><th>Title</th><th>Email</th><th>Charges</th><th>Status</th><th>Remark</th><th class="text-right">Action</th></tr></thead>
+  <tbody>
+  {% for x in res %}
+    <tr>
+      <td class="cell-muted">#{{ x.assignmentno }}</td>
+      <td><strong>{{ x.assigntitle }}</strong></td>
+      <td>{{ x.emailid }}</td>
+      <td><strong>₹ {{ x.charges }}</strong></td>
+      <td>
+        {% if x.approvereject == "Approve" %}<span class="pill pill-ok">Approved</span>
+        {% elif x.approvereject == "Reject" %}<span class="pill pill-bad">Rejected</span>
+        {% else %}<span class="pill pill-gray">{{ x.approvereject }}</span>{% endif %}
+      </td>
+      <td class="cell-muted">{{ x.remark }}</td>
+      <td class="text-right">
+        {% if x.approvereject == "Reject" %}
+          <span class="cell-muted">—</span>
+        {% else %}
+          <a href="/studenthome/createpayment/?assignmentno={{ x.assignmentno }}&charges={{ x.charges }}" class="btn btn-primary btn-sm"><i class="fa fa-lock mr-1"></i> Pay now</a>
+        {% endif %}
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="7"><div class="empty"><i class="fa fa-tasks"></i>No assignments waiting for payment.<br>
+      <a href="/studenthome/addassignment/" class="btn btn-soft btn-sm mt-3">Submit an assignment</a></div></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div></div>
+{% endblock %}

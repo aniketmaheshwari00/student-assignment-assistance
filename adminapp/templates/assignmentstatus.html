@@ -1,0 +1,24 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Assignment Status{% endblock %}
+{% block heading %}Assignment status{% endblock %}
+{% block subheading %}Follow an assignment from submission to delivery.{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-6 mb-3"><a class="tile step-card" href="/adminhome/assignmentlist1/">
+    <span class="step-num">1</span><div><h5 class="mb-0">New assignments</h5><p>Review, set charges, approve or reject.</p></div>
+    <i class="fa fa-angle-right ml-auto text-muted"></i></a></div>
+  <div class="col-md-6 mb-3"><a class="tile step-card" href="/adminhome/paymentlist/">
+    <span class="step-num">2</span><div><h5 class="mb-0">Payment assignments</h5><p>Assignments with payment activity.</p></div>
+    <i class="fa fa-angle-right ml-auto text-muted"></i></a></div>
+  <div class="col-md-6 mb-3"><a class="tile step-card" href="/adminhome/paidassignment/">
+    <span class="step-num">3</span><div><h5 class="mb-0">Paid assignments</h5><p>Assign paid work to a faculty member.</p></div>
+    <i class="fa fa-angle-right ml-auto text-muted"></i></a></div>
+  <div class="col-md-6 mb-3"><a class="tile step-card" href="/adminhome/completelist/">
+    <span class="step-num">4</span><div><h5 class="mb-0">Completed assignments</h5><p>Solved by faculty, ready to send.</p></div>
+    <i class="fa fa-angle-right ml-auto text-muted"></i></a></div>
+  <div class="col-md-6 mb-3"><a class="tile step-card" href="/adminhome/sendassignmentlist/">
+    <span class="step-num">5</span><div><h5 class="mb-0">Sent assignments</h5><p>Solutions already delivered to students.</p></div>
+    <i class="fa fa-angle-right ml-auto text-muted"></i></a></div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Student Assignment Assistance{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'styles/bootstrap4/bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/font-awesome-4.7.0/css/font-awesome.min.css' %}">
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg pub-nav">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <span class="logo"><i class="fa fa-graduation-cap"></i></span>
+      Assignment Assistance
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#pubNav" aria-label="Toggle navigation">
+      <i class="fa fa-bars"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="pubNav">
+      <ul class="navbar-nav ml-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#how">How it works</a></li>
+        <li class="nav-item"><a class="nav-link" href="/login/">Login</a></li>
+        <li class="nav-item ml-lg-2"><a class="btn btn-primary btn-sm" href="/register/">Join us</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+<footer class="pub-foot">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center">
+    <div>&copy; <script>document.write(new Date().getFullYear())</script> Student Assignment Assistance. All rights reserved.</div>
+    <div><a href="/login/">Login</a> &nbsp;·&nbsp; <a href="/register/">Register</a></div>
+  </div>
+</footer>
+
+<script src="{% static 'js/jquery-3.2.1.min.js' %}"></script>
+<script src="{% static 'styles/bootstrap4/popper.js' %}"></script>
+<script src="{% static 'styles/bootstrap4/bootstrap.min.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

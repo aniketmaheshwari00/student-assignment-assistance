@@ -1,0 +1,27 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Completed Assignments{% endblock %}
+{% block heading %}Completed assignments{% endblock %}
+{% block subheading %}Solved by faculty — send them to the student.{% endblock %}
+{% block header_actions %}<a href="/adminhome/assignmentstatus/" class="btn btn-ghost"><i class="fa fa-angle-left mr-1"></i> All stages</a>{% endblock %}
+
+{% block content %}
+<div class="card table-card"><div class="table-wrap">
+<table class="data">
+  <thead><tr><th>No.</th><th>Title</th><th>Student</th><th>Solved by</th><th>Solution</th><th class="text-right">Action</th></tr></thead>
+  <tbody>
+  {% for x in res %}
+    <tr>
+      <td class="cell-muted">#{{ x.assignmentno }}</td>
+      <td><strong>{{ x.assigntitle }}</strong></td>
+      <td>{{ x.emailid }}</td>
+      <td>{{ x.facultyemail }}</td>
+      <td><span class="file-chip"><i class="fa fa-file-o"></i>{{ x.solutionfile }}</span></td>
+      <td class="text-right"><a href="/adminhome/sendassignment/?assignmentno={{ x.assignmentno }}" class="btn btn-primary btn-sm">Select</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6"><div class="empty"><i class="fa fa-flag-checkered"></i>No completed assignments yet.</div></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div></div>
+{% endblock %}

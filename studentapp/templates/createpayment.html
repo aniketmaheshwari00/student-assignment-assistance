@@ -1,0 +1,33 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Checkout{% endblock %}
+{% block heading %}Checkout{% endblock %}
+{% block subheading %}Review the amount, then complete payment securely.{% endblock %}
+{% block header_actions %}<a href="/studenthome/assignmentlist2/" class="btn btn-ghost"><i class="fa fa-angle-left mr-1"></i> Back</a>{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:480px">
+  <div class="card-header"><h5>Order summary</h5></div>
+  <div class="card-body">
+    <div class="kv"><span>Assignment</span><span>#{{ assignment.assignmentno }} &middot; {{ assignment.assigntitle }}</span></div>
+    <div class="kv"><span>Billed to</span><span>{{ assignment.emailid }}</span></div>
+    <div class="kv"><span>Total</span><span style="font-size:1.4rem">₹ {{ charges }}</span></div>
+
+    <!-- Razorpay checkout: keep this form exactly as is; the script draws the Pay button -->
+    <form action="/studenthome/success/" method="POST" class="mt-4">
+      {% csrf_token %}
+      <script src="https://checkout.razorpay.com/v1/checkout.js"
+        data-key="{{ razorpay_key }}"
+        data-amount="{{ amount }}"
+        data-currency="INR"
+        data-order_id="{{ order_id }}"
+        data-buttontext="Pay ₹{{ charges }} now"
+        data-name="Assignment Payment"
+        data-description="Assignment Charges"
+        data-prefill.email="{{ assignment.emailid }}"
+        data-theme.color="#4f46e5">
+      </script>
+    </form>
+    <p class="text-center cell-muted mt-3 mb-0"><i class="fa fa-lock"></i> Payments are processed securely by Razorpay.</p>
+  </div>
+</div>
+{% endblock %}

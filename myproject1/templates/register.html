@@ -1,0 +1,112 @@
+{% extends 'base_public.html' %}
+{% block title %}Create account · Assignment Assistance{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="card auth-card" style="max-width:480px">
+    <div class="icon-top"><i class="fa fa-user-plus"></i></div>
+    <h3>Create your account</h3>
+    <p class="muted">Join as a student and submit your first assignment.</p>
+
+    {% if msg %}
+      <div class="alert alert-ok">
+        <i class="fa fa-check-circle mr-1"></i> <strong>Registration successful.</strong>
+        You can log in once an admin activates your account &mdash; your login details will be sent to your email.
+      </div>
+    {% endif %}
+
+    <form method="post" onsubmit="return validation()" novalidate>
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label for="fullname">Full name</label>
+        <div class="input-icon"><i class="fa fa-user-o"></i>
+          <input type="text" class="form-control" id="fullname" name="fullname" placeholder="Your full name" onkeyup="onlychar()" minlength="3" maxlength="25">
+        </div>
+        <span id="s1"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="mobile">Mobile number</label>
+        <div class="input-icon"><i class="fa fa-phone"></i>
+          <input type="text" class="form-control" id="mobile" name="mobile" placeholder="10-digit mobile number" inputmode="numeric" maxlength="10" onkeyup="onlynumber(); checkmobile()">
+        </div>
+        <span id="s2"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="emailid">Email</label>
+        <div class="input-icon"><i class="fa fa-envelope-o"></i>
+          <input type="email" class="form-control" id="emailid" name="emailid" placeholder="you@example.com" onchange="checkemail()" maxlength="45">
+        </div>
+        <span id="span1"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="pwd">Password</label>
+        <div class="input-icon"><i class="fa fa-key"></i>
+          <input type="password" class="form-control" id="pwd" name="pwd" placeholder="8–13 characters, letters + numbers" maxlength="13" onkeyup="checkpwd()">
+        </div>
+        <span id="s3"></span>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block py-2">Create account</button>
+    </form>
+
+    <p class="text-center mt-4 mb-0 cell-muted">Already registered? <a href="/login/" class="font-weight-bold">Login</a></p>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  /* ---- same endpoints & logic as before, with the inverted password check fixed ---- */
+  function checkemail() {
+    var http = new XMLHttpRequest();
+    var emailid = document.getElementById("emailid").value;
+    http.onreadystatechange = function () {
+      if (http.readyState == 4) {
+        document.getElementById("span1").innerHTML = (http.status == 200) ? http.responseText : "";
+      }
+    };
+    http.open("GET", "/getemail?emailid=" + encodeURIComponent(emailid), true);
+    http.send();
+  }
+  function checkmobile() {
+    var http = new XMLHttpRequest();
+    var mobile = document.getElementById("mobile").value;
+    http.onreadystatechange = function () {
+      if (http.readyState == 4 && http.status == 200 && http.responseText) {
+        document.getElementById("s2").innerHTML = http.responseText;
+      }
+    };
+    http.open("GET", "/getmobile?mobile=" + encodeURIComponent(mobile), true);
+    http.send();
+  }
+  function onlychar() {
+    var v = document.getElementById("fullname").value;
+    document.getElementById("s1").innerHTML = /^[a-zA-Z ]+$/.test(v) ? "" : "Use letters and spaces only";
+  }
+  function onlynumber() {
+    var v = document.getElementById("mobile").value;
+    document.getElementById("s2").innerHTML = /^[6789][0-9]{9}$/.test(v) ? "" : "Enter a valid 10-digit mobile number";
+  }
+  function checkpwd() {
+    var v = document.getElementById("pwd").value;
+    document.getElementById("s3").innerHTML =
+      /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,13}$/.test(v) ? "" : "Use 8–13 letters and numbers (at least one of each)";
+  }
+  function validation() {
+    var ok = true;
+    if (!document.getElementById("fullname").value.trim()) { document.getElementById("s1").innerHTML = "Enter full name"; ok = false; }
+    if (!document.getElementById("mobile").value.trim())   { document.getElementById("s2").innerHTML = "Enter mobile number"; ok = false; }
+    if (!document.getElementById("emailid").value.trim())  { document.getElementById("span1").innerHTML = "Enter email id"; ok = false; }
+    if (!document.getElementById("pwd").value)             { document.getElementById("s3").innerHTML = "Enter password"; ok = false; }
+    ["s1","s2","span1","s3"].forEach(function (id) {
+      var t = document.getElementById(id).innerHTML;
+      if (t && t.length) ok = false;
+    });
+    return ok;
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Submit Assignment{% endblock %}
+{% block heading %}Submit an assignment{% endblock %}
+{% block subheading %}We will review it and send you a quote.{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:640px"><div class="card-body">
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="form-group">
+      <label for="assigntitle">Assignment title</label>
+      <input type="text" class="form-control" id="assigntitle" name="assigntitle" placeholder="e.g. DBMS Unit 3 Assignment" maxlength="25" required>
+    </div>
+    <div class="form-group">
+      <label for="assignfile">Attach file</label>
+      <input type="file" class="form-control" id="assignfile" name="assignfile" required>
+    </div>
+    <div class="form-group">
+      <label for="remark">Remarks</label>
+      <textarea class="form-control" id="remark" name="remark" rows="3" maxlength="100" placeholder="Anything we should know?" required></textarea>
+    </div>
+    <div class="form-group">
+      <label for="targetdate">Target date</label>
+      <input type="date" class="form-control" id="targetdate" name="targetdate" required>
+    </div>
+    <button type="submit" class="btn btn-primary"><i class="fa fa-paper-plane mr-1"></i> Submit assignment</button>
+    <a href="/studenthome/" class="btn btn-ghost ml-1">Cancel</a>
+  </form>
+</div></div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // don't allow target dates in the past
+  var d=document.getElementById('targetdate'), t=new Date(); t.setMinutes(t.getMinutes()-t.getTimezoneOffset());
+  d.min=t.toISOString().slice(0,10);
+</script>
+{% endblock %}

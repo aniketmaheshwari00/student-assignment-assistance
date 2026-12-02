@@ -1,0 +1,27 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}My Tasks{% endblock %}
+{% block heading %}Assigned tasks{% endblock %}
+{% block subheading %}Open a task to upload your solution file.{% endblock %}
+
+{% block content %}
+<div class="card table-card"><div class="table-wrap">
+<table class="data">
+  <thead><tr><th>Assignment</th><th>Title</th><th>Task</th><th>Task date</th><th>File</th><th>Status</th><th class="text-right">Action</th></tr></thead>
+  <tbody>
+  {% for x in res %}
+    <tr>
+      <td class="cell-muted">#{{ x.assignmentno }}</td>
+      <td><strong>{{ x.assigntitle }}</strong></td>
+      <td class="cell-muted">#{{ x.taskno }}</td>
+      <td>{{ x.taskdate }}</td>
+      <td><span class="file-chip"><i class="fa fa-paperclip"></i>{{ x.assignfile }}</span></td>
+      <td>{% if x.status == 2 %}<span class="pill pill-ok">Approved</span>{% else %}<span class="pill pill-warn">Pending</span>{% endif %}</td>
+      <td class="text-right"><a href="/facultyhome/selecttask/?assignno={{ x.assignmentno }}" class="btn btn-primary btn-sm">Open</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="7"><div class="empty"><i class="fa fa-list-alt"></i>No tasks assigned to you right now.</div></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div></div>
+{% endblock %}

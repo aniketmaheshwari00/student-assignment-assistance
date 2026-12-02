@@ -1,0 +1,134 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Dashboard{% endblock %} · Assignment Assistance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'styles/bootstrap4/bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'plugins/font-awesome-4.7.0/css/font-awesome.min.css' %}">
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+<div class="shell">
+
+  <!-- ============ SIDEBAR (changes with the logged-in role) ============ -->
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/">
+      <span class="logo"><i class="fa fa-graduation-cap"></i></span>
+      <span>Assignment<br>Assistance</span>
+    </a>
+
+    {% with p=request.path role=request.session.role %}
+
+    {% if role == "admin" %}
+      <a class="side-link {% if p == '/adminhome/' %}active{% endif %}" href="/adminhome/"><i class="fa fa-th-large"></i> Dashboard</a>
+
+      <div class="nav-label">People</div>
+      <a class="side-link {% if 'manageuser' in p %}active{% endif %}" href="/adminhome/manageuser/"><i class="fa fa-users"></i> Students</a>
+      <a class="side-link {% if 'facultylist' in p %}active{% endif %}" href="/adminhome/facultylist/"><i class="fa fa-id-badge"></i> Faculty list</a>
+      <a class="side-link {% if 'addfaculty' in p %}active{% endif %}" href="/adminhome/addfaculty/"><i class="fa fa-user-plus"></i> Add faculty</a>
+
+      <div class="nav-label">Assignments</div>
+      <a class="side-link {% if 'assignmentlist1' in p or 'editassignment' in p %}active{% endif %}" href="/adminhome/assignmentlist1/"><i class="fa fa-inbox"></i> New</a>
+      <a class="side-link {% if 'paymentlist' in p %}active{% endif %}" href="/adminhome/paymentlist/"><i class="fa fa-credit-card"></i> Payment</a>
+      <a class="side-link {% if 'paidassignment' in p or 'assigntofaculty' in p %}active{% endif %}" href="/adminhome/paidassignment/"><i class="fa fa-check-circle"></i> Paid</a>
+      <a class="side-link {% if 'completelist' in p or p == '/adminhome/sendassignment/' %}active{% endif %}" href="/adminhome/completelist/"><i class="fa fa-flag-checkered"></i> Completed</a>
+      <a class="side-link {% if 'sendassignmentlist' in p %}active{% endif %}" href="/adminhome/sendassignmentlist/"><i class="fa fa-paper-plane"></i> Sent</a>
+
+      <div class="side-foot">
+        <a class="side-link {% if 'adminprofile' in p %}active{% endif %}" href="/adminhome/adminprofile/"><i class="fa fa-user-circle"></i> My profile</a>
+        <a class="side-link logout" href="/adminhome/adminlogout/"><i class="fa fa-sign-out"></i> Logout</a>
+      </div>
+
+    {% elif role == "student" %}
+      <a class="side-link {% if p == '/studenthome/' %}active{% endif %}" href="/studenthome/"><i class="fa fa-th-large"></i> Dashboard</a>
+
+      <div class="nav-label">My work</div>
+      <a class="side-link {% if 'addassignment' in p %}active{% endif %}" href="/studenthome/addassignment/"><i class="fa fa-upload"></i> Submit assignment</a>
+      <a class="side-link {% if 'assignmentlist2' in p or 'createpayment' in p %}active{% endif %}" href="/studenthome/assignmentlist2/"><i class="fa fa-tasks"></i> Assignment status</a>
+      <a class="side-link {% if 'sendassignmentlist1' in p %}active{% endif %}" href="/studenthome/sendassignmentlist1/"><i class="fa fa-download"></i> Solutions</a>
+      <a class="side-link {% if 'paymenthistory' in p or 'success' in p %}active{% endif %}" href="/studenthome/paymenthistory/"><i class="fa fa-history"></i> Payment history</a>
+
+      <div class="side-foot">
+        <a class="side-link {% if 'studentprofile' in p %}active{% endif %}" href="/studenthome/studentprofile/"><i class="fa fa-user-circle"></i> My profile</a>
+        <a class="side-link logout" href="/studenthome/studentlogout/"><i class="fa fa-sign-out"></i> Logout</a>
+      </div>
+
+    {% elif role == "faculty" %}
+      <a class="side-link {% if p == '/facultyhome/' %}active{% endif %}" href="/facultyhome/"><i class="fa fa-th-large"></i> Dashboard</a>
+
+      <div class="nav-label">Work</div>
+      <a class="side-link {% if 'viewtask' in p or 'selecttask' in p %}active{% endif %}" href="/facultyhome/viewtask/"><i class="fa fa-list-alt"></i> My tasks</a>
+
+      <div class="side-foot">
+        <a class="side-link {% if 'facultyprofile' in p %}active{% endif %}" href="/facultyhome/facultyprofile/"><i class="fa fa-user-circle"></i> My profile</a>
+        <a class="side-link logout" href="/facultyhome/facultylogout/"><i class="fa fa-sign-out"></i> Logout</a>
+      </div>
+
+    {% else %}
+      <a class="side-link" href="/login/"><i class="fa fa-sign-in"></i> Login</a>
+    {% endif %}
+
+    {% endwith %}
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+    <header class="topbar">
+      <div class="d-flex align-items-center">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu"><i class="fa fa-bars"></i></button>
+        <strong class="text-capitalize">{{ request.session.role|default:"Guest" }} panel</strong>
+      </div>
+      <div class="who">
+        <div class="text-right d-none d-sm-block">
+          <strong>{{ request.session.fullname|default:"User" }}</strong>
+          <small>{{ request.session.role|title }}</small>
+        </div>
+        <span class="avatar">{{ request.session.fullname|default:"U"|slice:":1"|upper }}</span>
+      </div>
+    </header>
+
+    <main class="content">
+      {% block header %}
+      <div class="page-head">
+        <div>
+          {% block crumbs %}{% endblock %}
+          <h1>{% block heading %}{% endblock %}</h1>
+          <p>{% block subheading %}{% endblock %}</p>
+        </div>
+        <div>{% block header_actions %}{% endblock %}</div>
+      </div>
+      {% endblock %}
+
+      {% if msg %}
+        <div class="alert {% if 'success' in msg|lower or 'added' in msg|lower or 'submitted' in msg|lower or 'saved' in msg|lower %}alert-ok{% elif 'invalid' in msg|lower or 'error' in msg|lower or 'fail' in msg|lower or 'exist' in msg|lower %}alert-bad{% else %}alert-info2{% endif %}" role="alert">
+          <i class="fa fa-info-circle mr-1"></i> {{ msg }}
+        </div>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+
+<script src="{% static 'js/jquery-3.2.1.min.js' %}"></script>
+<script src="{% static 'styles/bootstrap4/popper.js' %}"></script>
+<script src="{% static 'styles/bootstrap4/bootstrap.min.js' %}"></script>
+<script>
+  // mobile sidebar toggle
+  (function(){
+    var sb=document.getElementById('sidebar'), btn=document.getElementById('menuBtn');
+    if(btn){ btn.addEventListener('click',function(e){ e.stopPropagation(); sb.classList.toggle('open'); }); }
+    document.addEventListener('click',function(e){
+      if(sb.classList.contains('open') && !sb.contains(e.target)){ sb.classList.remove('open'); }
+    });
+  })();
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

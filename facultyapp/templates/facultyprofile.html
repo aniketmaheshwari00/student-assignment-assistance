@@ -1,0 +1,53 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}My Profile{% endblock %}
+{% block heading %}My profile{% endblock %}
+{% block subheading %}Update your name, mobile number or password.{% endblock %}
+
+{% block content %}
+{% for x in result %}
+<div class="card" style="max-width:640px">
+  <div class="card-body">
+    <div class="profile-mini mb-4">
+      <span class="avatar avatar-lg">{{ x.fullname|slice:":1"|upper }}</span>
+      <div><h4 class="mb-0">{{ x.fullname }}</h4><span class="pill pill-info text-capitalize">{{ x.role }}</span></div>
+    </div>
+    <form method="post" onsubmit="return validation()" novalidate>
+      {% csrf_token %}
+      <input type="hidden" name="sno" id="sno" value="{{ x.sno }}">
+      <div class="form-group"><label for="fullname">Full name</label>
+        <input type="text" class="form-control" id="fullname" name="fullname" value="{{ x.fullname }}" onkeyup="onlychar()" minlength="3" maxlength="25">
+        <span id="s1"></span></div>
+      <div class="form-group"><label for="mobile">Mobile number</label>
+        <input type="text" class="form-control" id="mobile" name="mobile" value="{{ x.mobile }}" maxlength="10" onkeyup="onlynumber()">
+        <span id="s2"></span></div>
+      <div class="form-group"><label for="emailid">Email</label>
+        <input type="email" class="form-control" id="emailid" name="emailid" value="{{ x.emailid }}" readonly>
+        <span id="span1"></span></div>
+      <div class="form-group"><label for="pwd">Password</label>
+        <input type="password" class="form-control" id="pwd" name="pwd" value="{{ x.pwd }}" maxlength="13" onkeyup="checkpwd()">
+        <span id="s3"></span></div>
+      <button type="submit" class="btn btn-primary"><i class="fa fa-save mr-1"></i> Update profile</button>
+    </form>
+  </div>
+</div>
+{% endfor %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  function onlychar(){ var v=document.getElementById("fullname").value;
+    document.getElementById("s1").innerHTML=/^[a-zA-Z ]+$/.test(v)?"":"Use letters and spaces only"; }
+  function onlynumber(){ var v=document.getElementById("mobile").value;
+    document.getElementById("s2").innerHTML=/^[6789][0-9]{9}$/.test(v)?"":"Enter a valid 10-digit mobile number"; }
+  function checkpwd(){ var v=document.getElementById("pwd").value;
+    document.getElementById("s3").innerHTML=/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,13}$/.test(v)?"":"Tip: 8–13 characters with letters and numbers"; }
+  function validation(){
+    var ok=true;
+    if(!document.getElementById("fullname").value.trim()){document.getElementById("s1").innerHTML="Enter full name";ok=false;}
+    if(!document.getElementById("mobile").value.trim()){document.getElementById("s2").innerHTML="Enter mobile number";ok=false;}
+    if(!document.getElementById("pwd").value){document.getElementById("s3").innerHTML="Enter password";ok=false;}
+    ["s1","s2"].forEach(function(id){ if(document.getElementById(id).innerHTML.length) ok=false; });
+    return ok;
+  }
+</script>
+{% endblock %}

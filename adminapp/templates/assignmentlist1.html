@@ -1,0 +1,30 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}New Assignments{% endblock %}
+{% block heading %}New assignments{% endblock %}
+{% block subheading %}Submitted by students and waiting for your review.{% endblock %}
+{% block header_actions %}<a href="/adminhome/assignmentstatus/" class="btn btn-ghost"><i class="fa fa-angle-left mr-1"></i> All stages</a>{% endblock %}
+
+{% block content %}
+<div class="card table-card"><div class="table-wrap">
+<table class="data">
+  <thead><tr><th>No.</th><th>Title</th><th>Submitted by</th><th>Target date</th><th>File</th><th class="text-right">Action</th></tr></thead>
+  <tbody>
+  {% for x in res %}
+    <tr>
+      <td class="cell-muted">#{{ x.assignmentno }}</td>
+      <td><strong>{{ x.assigntitle }}</strong></td>
+      <td>{{ x.emailid }}</td>
+      <td>{{ x.targetdate }}</td>
+      <td>
+        <span class="file-chip"><i class="fa fa-paperclip"></i>{{ x.assignfile }}</span>
+        <a href="/adminhome/download_assignment/{{ x.assignmentno }}/" class="btn btn-soft btn-sm ml-1"><i class="fa fa-download"></i></a>
+      </td>
+      <td class="text-right"><a href="/adminhome/editassignment/?temp={{ x.assignmentno }}" class="btn btn-primary btn-sm">Review</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6"><div class="empty"><i class="fa fa-inbox"></i>No new assignments to review.</div></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div></div>
+{% endblock %}

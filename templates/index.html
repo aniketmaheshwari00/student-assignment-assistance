@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Assignment Assistance">
+    <title>{% block title %}StudentAssist | Assignment Support{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'styles/bootstrap4/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'plugins/font-awesome-4.7.0/css/font-awesome.min.css' %}">
+    <style>
+        :root{--ink:#17213b;--muted:#71809b;--primary:#5368ee;--purple:#7657e8;--bg:#f5f7fc;--line:#e7ebf4}
+        *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif}
+        a{text-decoration:none!important}.topline{background:#111b36;color:#cbd5f1;font-size:12px;padding:8px 0}
+        .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+        .navwrap{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+        .brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:850;font-size:19px}
+        .brand-icon{width:42px;height:42px;display:grid;place-items:center;color:#fff;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--purple));box-shadow:0 8px 18px #5368ee35}
+        .navlinks{display:flex;align-items:center;gap:26px;list-style:none;margin:0;padding:0}.navlinks a{color:#58647c;font-size:14px;font-weight:650}.navlinks a:hover{color:var(--primary)}
+        .btn-primary-custom,.btn-light-custom{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:750;transition:.2s}
+        .btn-primary-custom{color:#fff;background:linear-gradient(120deg,var(--primary),var(--purple));box-shadow:0 8px 18px #5368ee30}.btn-primary-custom:hover{color:#fff;transform:translateY(-2px)}
+        .btn-light-custom{color:var(--ink);background:#fff;border:1px solid var(--line)}.btn-light-custom:hover{color:var(--primary);border-color:var(--primary)}
+        .hero{padding:88px 0;color:white;background:radial-gradient(circle at 85% 15%,#9d8cff66,transparent 27%),linear-gradient(120deg,#111b3b,#263d88 58%,#6953dc)}
+        .hero-label{display:inline-block;padding:8px 13px;border:1px solid #ffffff40;border-radius:30px;background:#ffffff16;color:#e6eaff;font-size:11px;font-weight:800;letter-spacing:1.3px}
+        .hero h1{font-size:clamp(38px,5vw,60px);line-height:1.08;letter-spacing:-2px;font-weight:850;margin:20px 0}.hero h1 span{color:#c6ceff}
+        .hero p{max-width:610px;color:#dce4ff;line-height:1.8;font-size:16px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+        .hero .btn-light-custom{background:#ffffff16;color:#fff;border-color:#ffffff50}
+        .section{padding:70px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 36px}.section-head small{color:var(--primary);font-weight:850;letter-spacing:1.5px}.section-head h2{font-size:34px;font-weight:850;letter-spacing:-1px;margin:10px 0}.section-head p{color:var(--muted);line-height:1.8}
+        .feature{height:100%;background:#fff;border:1px solid var(--line);border-radius:19px;padding:25px;box-shadow:0 10px 30px #1b2b5508;transition:.22s}.feature:hover{transform:translateY(-5px);box-shadow:0 16px 35px #1b2b5515}
+        .feature-icon{width:50px;height:50px;border-radius:15px;background:#eef1ff;color:var(--primary);display:grid;place-items:center;font-size:20px;margin-bottom:17px}.feature h3{font-size:17px;font-weight:800}.feature p{font-size:13px;color:var(--muted);line-height:1.8;margin:0}
+        .footer{background:#111b36;color:#aebbd5;padding:48px 0 18px}.footer h5{color:white;font-weight:800;font-size:14px}.footer p{font-size:13px;line-height:1.8}.footer a{color:#b9c4dc;font-size:13px}.footer a:hover{color:#fff}.footer-bottom{border-top:1px solid #ffffff1c;margin-top:30px;padding-top:17px;font-size:12px;color:#8492b1}
+        .page-area{min-height:65vh;padding:55px 0}.form-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 50px #1b2b5510;overflow:hidden}.form-card-head{padding:25px 28px;background:linear-gradient(120deg,#f0f2ff,#f8f7ff);border-bottom:1px solid var(--line)}.form-card-body{padding:28px}
+        .form-control{height:46px;border-radius:10px;border:1px solid #dfe5f0;box-shadow:none!important}.form-control:focus{border-color:var(--primary)}label{font-weight:700;font-size:13px;color:#3d4962}
+        .help-text{font-size:12px;color:var(--muted)}.error-text{color:#dc3545;font-size:12px}
+        @media(max-width:767px){.navwrap{padding:13px 0;flex-wrap:wrap}.navlinks{order:3;width:100%;justify-content:center;gap:16px}.navlinks a{font-size:12px}.hero{padding:62px 0}.section{padding:52px 0}.section-head h2{font-size:27px}}
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+{% block header1 %}
+<div class="topline"><div class="container d-flex justify-content-between"><span><i class="fa fa-graduation-cap"></i> Learn smarter. Stay organised.</span><span><i class="fa fa-envelope-o"></i> Student support portal</span></div></div>
+{% endblock %}
+<header class="site-header">
+    <div class="container">
+        {% block menu %}
+        <div class="navwrap">
+            <a class="brand" href="/"><span class="brand-icon"><i class="fa fa-book"></i></span><span>Student<span style="color:#5368ee">Assist</span></span></a>
+            <ul class="navlinks"><li><a href="/">Home</a></li><li><a href="/#features">Features</a></li><li><a href="/#about">About</a></li></ul>
+            <div class="d-flex" style="gap:9px"><a class="btn-light-custom" href="/login/">Login</a><a class="btn-primary-custom" href="/register/">Get Started</a></div>
+        </div>
+        {% endblock %}
+    </div>
+</header>
+{% block header2 %}{% endblock %}
+{% block homeslider %}
+<section class="hero" id="about"><div class="container"><div class="hero-label"><i class="fa fa-bolt"></i> SMARTER STUDY. BETTER RESULTS.</div><h1>Your assignments.<br><span>Made simpler.</span></h1><p>Submit assignments, follow progress and stay connected with faculty through one easy-to-use student assistance platform.</p><div class="hero-actions"><a href="/register/" class="btn-primary-custom">Create an account <i class="fa fa-arrow-right ml-2"></i></a><a href="/login/" class="btn-light-custom">Student Login</a></div></div></section>
+{% endblock %}
+{% block content %}
+<section class="section" id="features"><div class="container"><div class="section-head"><small>ONE SIMPLE PLATFORM</small><h2>Everything you need to stay on track</h2><p>Manage assignment submissions and follow every update from one organised place.</p></div><div class="row">
+<div class="col-md-6 col-lg-3 mb-4"><div class="feature"><div class="feature-icon"><i class="fa fa-cloud-upload"></i></div><h3>Easy Submission</h3><p>Upload assignment files and share the details needed by your faculty.</p></div></div>
+<div class="col-md-6 col-lg-3 mb-4"><div class="feature"><div class="feature-icon"><i class="fa fa-line-chart"></i></div><h3>Track Progress</h3><p>Check assignment status and stay updated as work moves forward.</p></div></div>
+<div class="col-md-6 col-lg-3 mb-4"><div class="feature"><div class="feature-icon"><i class="fa fa-users"></i></div><h3>Faculty Support</h3><p>Keep student and faculty assignment activities connected.</p></div></div>
+<div class="col-md-6 col-lg-3 mb-4"><div class="feature"><div class="feature-icon"><i class="fa fa-credit-card"></i></div><h3>Payment Records</h3><p>Review your assignment payment history in one place.</p></div></div>
+</div></div></section>
+{% endblock %}
+{% block footer %}
+<footer class="footer"><div class="container"><div class="row"><div class="col-md-6 mb-3"><h5><i class="fa fa-book"></i> StudentAssist</h5><p>A simple platform to organise assignment submissions, updates and student support.</p></div><div class="col-md-3 mb-3"><h5>Quick links</h5><p><a href="/">Home</a><br><a href="/login/">Login</a><br><a href="/register/">Register</a></p></div><div class="col-md-3 mb-3"><h5>Support</h5><p>Contact your project administrator for assistance.</p></div></div><div class="footer-bottom">© {% now "Y" %} StudentAssist. All rights reserved.</div></div></footer>
+{% endblock %}
+<script src="{% static 'js/jquery-3.2.1.min.js' %}"></script><script src="{% static 'styles/bootstrap4/bootstrap.min.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body></html>

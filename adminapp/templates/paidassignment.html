@@ -1,0 +1,28 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Paid Assignments{% endblock %}
+{% block heading %}Paid assignments{% endblock %}
+{% block subheading %}Payment received — assign these to a faculty member.{% endblock %}
+{% block header_actions %}<a href="/adminhome/assignmentstatus/" class="btn btn-ghost"><i class="fa fa-angle-left mr-1"></i> All stages</a>{% endblock %}
+
+{% block content %}
+<div class="card table-card"><div class="table-wrap">
+<table class="data">
+  <thead><tr><th>Payment</th><th>Assignment</th><th>Title</th><th>Paid by</th><th>Charges</th><th>Paid on</th><th class="text-right">Action</th></tr></thead>
+  <tbody>
+  {% for x in res %}
+    <tr>
+      <td class="cell-muted">#{{ x.paymentno }}</td>
+      <td class="cell-muted">#{{ x.assignmentno }}</td>
+      <td><strong>{{ x.assigntitle }}</strong></td>
+      <td>{{ x.emailid }}</td>
+      <td><span class="pill pill-ok">₹ {{ x.charges }}</span></td>
+      <td class="cell-muted">{{ x.paymentdate }}</td>
+      <td class="text-right"><a href="/adminhome/assigntofaculty/?assignmentno={{ x.assignmentno }}" class="btn btn-primary btn-sm">Assign</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="7"><div class="empty"><i class="fa fa-check-circle"></i>No paid assignments waiting.</div></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div></div>
+{% endblock %}

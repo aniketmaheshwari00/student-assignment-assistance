@@ -1,0 +1,30 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Send Assignment{% endblock %}
+{% block heading %}Send solution to student{% endblock %}
+{% block subheading %}Check the details, then deliver the solution.{% endblock %}
+{% block header_actions %}<a href="/adminhome/completelist/" class="btn btn-ghost"><i class="fa fa-angle-left mr-1"></i> Back to list</a>{% endblock %}
+
+{% block content %}
+{% for x in res %}
+<div class="card" style="max-width:560px">
+  <div class="card-header"><h5>Assignment #{{ x.assignmentno }}</h5></div>
+  <div class="card-body">
+    <div class="kv"><span>Title</span><span>{{ x.assigntitle }}</span></div>
+    <div class="kv"><span>Student</span><span>{{ x.emailid }}</span></div>
+    <div class="kv"><span>Solved by</span><span>{{ x.facultyemail }}</span></div>
+    <div class="kv"><span>Solution file</span><span><span class="file-chip"><i class="fa fa-file-o"></i>{{ x.solutionfile }}</span></span></div>
+    <form method="post" class="mt-4">
+      {% csrf_token %}
+      <input type="hidden" name="assignmentno" value="{{ x.assignmentno }}">
+      <button type="submit" class="btn btn-primary btn-block"><i class="fa fa-paper-plane mr-1"></i> Send assignment</button>
+    </form>
+  </div>
+</div>
+{% empty %}
+<div class="card" style="max-width:560px"><div class="card-body text-center py-5">
+  <h4>Nothing to send</h4>
+  <p class="cell-muted">This assignment was already sent or is not completed yet.</p>
+  <a href="/adminhome/completelist/" class="btn btn-primary">Back to completed list</a>
+</div></div>
+{% endfor %}
+{% endblock %}

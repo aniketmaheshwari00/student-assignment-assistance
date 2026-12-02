@@ -1,0 +1,13 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Payment Successful{% endblock %}
+{% block header %}{% endblock %}
+
+{% block content %}
+<div class="card mx-auto text-center" style="max-width:480px"><div class="card-body py-5">
+  <span class="avatar avatar-lg mb-3" style="background:var(--ok)"><i class="fa fa-check"></i></span>
+  <h3>Payment successful</h3>
+  <p class="cell-muted">Thank you! Your assignment will now be assigned to a faculty member.</p>
+  <a href="/studenthome/" class="btn btn-primary mr-1">Back to dashboard</a>
+  <a href="/studenthome/paymenthistory/" class="btn btn-ghost">Payment history</a>
+</div></div>
+{% endblock %}

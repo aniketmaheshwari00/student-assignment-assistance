@@ -1,0 +1,35 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Manage Students{% endblock %}
+{% block heading %}Students{% endblock %}
+{% block subheading %}Activate new registrations or block access.{% endblock %}
+
+{% block content %}
+<div class="card table-card"><div class="table-wrap">
+<table class="data">
+  <thead><tr>
+    <th>#</th><th>Name</th><th>Mobile</th><th>Email</th><th>Role</th><th>Status</th><th class="text-right">Action</th>
+  </tr></thead>
+  <tbody>
+  {% for x in res %}
+    <tr>
+      <td class="cell-muted">{{ x.sno }}</td>
+      <td><strong>{{ x.fullname }}</strong></td>
+      <td>{{ x.mobile }}</td>
+      <td>{{ x.emailid }}</td>
+      <td class="text-capitalize">{{ x.role }}</td>
+      <td>{% if x.status == 1 %}<span class="pill pill-ok">Active</span>{% else %}<span class="pill pill-warn">Inactive</span>{% endif %}</td>
+      <td class="text-right">
+        {% if x.status == 1 %}
+          <a href="/adminhome/blockuser/?sno={{ x.sno }}" class="btn btn-bad btn-sm"><i class="fa fa-ban"></i> Block</a>
+        {% else %}
+          <a href="/adminhome/updatestatus/?sno={{ x.sno }}&emailid={{ x.emailid }}&pwd={{ x.pwd }}" class="btn btn-ok btn-sm"><i class="fa fa-check"></i> Activate</a>
+        {% endif %}
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="7"><div class="empty"><i class="fa fa-users"></i>No students registered yet.</div></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div></div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Faculty Dashboard{% endblock %}
+{% block heading %}Hello, {{ fullname }}{% endblock %}
+{% block subheading %}Pick up assigned tasks and upload your solutions.{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-4 mb-4">
+    <div class="card h-100"><div class="card-body text-center">
+      <span class="avatar avatar-lg mb-3">{{ fullname|slice:":1"|upper }}</span>
+      <h4 class="mb-1">{{ fullname }}</h4>
+      <span class="pill pill-info text-capitalize">{{ role }}</span>
+      <div class="text-left mt-4">
+        <div class="kv"><span>Email</span><span>{{ emailid }}</span></div>
+        <div class="kv"><span>Mobile</span><span>{{ mobile }}</span></div>
+      </div>
+      <a href="/facultyhome/facultyprofile/" class="btn btn-soft btn-block mt-3"><i class="fa fa-pencil mr-1"></i> Edit profile</a>
+    </div></div>
+  </div>
+  <div class="col-lg-8"><div class="row">
+    <div class="col-sm-6 mb-4"><a class="tile" href="/facultyhome/viewtask/">
+      <div class="ico ico-indigo"><i class="fa fa-list-alt"></i></div>
+      <h5>View tasks</h5><p>Assignments assigned to you, with files and status.</p><div class="go">Open <i class="fa fa-angle-right"></i></div></a></div>
+  </div></div>
+</div>
+{% endblock %}

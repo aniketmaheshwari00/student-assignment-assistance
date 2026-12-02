@@ -1,0 +1,97 @@
+{% extends 'base_public.html' %}
+{% load static %}
+
+{% block title %}Student Assignment Assistance{% endblock %}
+
+{% block content %}
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7 mb-5 mb-lg-0">
+        <span class="pill pill-info mb-3">Assignment help, start to finish</span>
+        <h1>Submit it. Pay once. <span>Get your solution.</span></h1>
+        <p class="lead mt-3">Upload your assignment, get a clear quote, pay securely and download the completed solution &mdash; all tracked in one place.</p>
+        <div class="mt-4">
+          <a href="/register/" class="btn btn-light btn-lg mr-2 mb-2">Get started</a>
+          <a href="/login/" class="btn btn-outline-light btn-lg mb-2">Login</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="hero-card">
+          <div class="row-i"><i class="fa fa-upload"></i><div><strong>1. Submit</strong><div class="cell-muted" style="color:#94a3b8">Attach your file and target date</div></div></div>
+          <div class="row-i"><i class="fa fa-tag"></i><div><strong>2. Get a quote</strong><div class="cell-muted" style="color:#94a3b8">Reviewed and priced by our admin</div></div></div>
+          <div class="row-i"><i class="fa fa-lock"></i><div><strong>3. Pay securely</strong><div class="cell-muted" style="color:#94a3b8">Online checkout via Razorpay</div></div></div>
+          <div class="row-i"><i class="fa fa-download"></i><div><strong>4. Download</strong><div class="cell-muted" style="color:#94a3b8">Solution delivered to your account</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2>Everything in one simple workflow</h2>
+      <p class="sub">No chasing messages. Every assignment moves through clear stages you can see at any time.</p>
+    </div>
+    <div class="row">
+      <div class="col-md-6 col-lg-4 mb-4"><div class="feature">
+        <div class="ico ico-indigo"><i class="fa fa-file-text-o"></i></div>
+        <h5>Easy submission</h5><p class="cell-muted mb-0">Give your assignment a title, attach the file, add remarks and choose a target date.</p>
+      </div></div>
+      <div class="col-md-6 col-lg-4 mb-4"><div class="feature">
+        <div class="ico ico-amber"><i class="fa fa-inr"></i></div>
+        <h5>Clear pricing</h5><p class="cell-muted mb-0">Each assignment is reviewed first, then you see the exact charges before you pay anything.</p>
+      </div></div>
+      <div class="col-md-6 col-lg-4 mb-4"><div class="feature">
+        <div class="ico ico-green"><i class="fa fa-shield"></i></div>
+        <h5>Secure payments</h5><p class="cell-muted mb-0">Pay online through Razorpay and keep a full payment history in your dashboard.</p>
+      </div></div>
+      <div class="col-md-6 col-lg-4 mb-4"><div class="feature">
+        <div class="ico ico-cyan"><i class="fa fa-graduation-cap"></i></div>
+        <h5>Qualified faculty</h5><p class="cell-muted mb-0">Paid assignments are assigned to faculty with the right qualification and skills.</p>
+      </div></div>
+      <div class="col-md-6 col-lg-4 mb-4"><div class="feature">
+        <div class="ico ico-rose"><i class="fa fa-line-chart"></i></div>
+        <h5>Track every stage</h5><p class="cell-muted mb-0">See whether your assignment is approved, paid, being solved or ready for download.</p>
+      </div></div>
+      <div class="col-md-6 col-lg-4 mb-4"><div class="feature">
+        <div class="ico ico-violet"><i class="fa fa-cloud-download"></i></div>
+        <h5>Instant access</h5><p class="cell-muted mb-0">Completed solutions appear in your account as soon as they are sent to you.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW ================= -->
+<section class="section" id="how" style="background:#fff">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-5 mb-4">
+        <h2>How it works</h2>
+        <p class="cell-muted">From upload to download in four steps.</p>
+        <a href="/register/" class="btn btn-primary mt-2">Create your account</a>
+      </div>
+      <div class="col-lg-7 how">
+        <div class="s"><h5>Register &amp; get activated</h5><p class="cell-muted mb-0">Create a student account. Once an admin activates it you receive your login details by email.</p></div>
+        <div class="s"><h5>Submit your assignment</h5><p class="cell-muted mb-0">Upload the file with remarks and a target date.</p></div>
+        <div class="s"><h5>Review &amp; pay</h5><p class="cell-muted mb-0">Admin approves and sets the charges. Pay online when you are ready.</p></div>
+        <div class="s"><h5>Receive your solution</h5><p class="cell-muted mb-0">A faculty member completes it and the solution is delivered to your dashboard.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="section">
+  <div class="container">
+    <div class="cta">
+      <h2>Ready to submit your first assignment?</h2>
+      <p class="mb-4" style="opacity:.9">Create an account in under a minute.</p>
+      <a href="/register/" class="btn btn-light btn-lg">Join us</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

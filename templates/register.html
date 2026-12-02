@@ -1,0 +1,24 @@
+{% extends 'index.html' %}
+{% block title %}Create Account | StudentAssist{% endblock %}
+{% block homeslider %}{% endblock %}
+{% block content %}
+<section class="page-area"><div class="container"><div class="row justify-content-center"><div class="col-md-8 col-lg-6">
+<div class="form-card"><div class="form-card-head text-center"><div class="feature-icon mx-auto"><i class="fa fa-user-plus"></i></div><h2 style="font-weight:850;margin:0">Create your account</h2><p class="help-text mt-2 mb-0">Join StudentAssist and manage your assignments.</p></div>
+<div class="form-card-body">
+<form method="post" onsubmit="return validation()">{% csrf_token %}
+<div class="form-group"><label for="fullname">Full name</label><input type="text" class="form-control" placeholder="Enter your full name" name="fullname" id="fullname" onkeyup="onlychar()" minlength="3" required><span class="error-text" id="s1"></span></div>
+<div class="form-group"><label for="mobile">Mobile number</label><input type="text" class="form-control" placeholder="Enter your mobile number" name="mobile" id="mobile" onkeyup="checkmobile()" required><span class="error-text" id="s2"></span></div>
+<div class="form-group"><label for="emailid">Email address</label><input type="email" class="form-control" placeholder="Enter your email" name="emailid" id="emailid" onchange="checkemail()" required><span class="error-text" id="span1"></span></div>
+<div class="form-group"><label for="pwd">Password</label><input type="password" class="form-control" placeholder="Create a password" name="pwd" id="pwd" onkeyup="checkpwd()" minlength="8" required><span class="error-text" id="s3"></span><small class="help-text">Use at least 8 characters with letters and numbers.</small></div>
+<button type="submit" class="btn-primary-custom btn-block border-0">Create account <i class="fa fa-arrow-right ml-2"></i></button>
+<p class="help-text text-center mt-3 mb-0">Already registered? <a href="/login/">Sign in</a></p>
+</form>{% if msg %}<div class="alert alert-info mt-3 mb-0">{{ msg }}</div>{% endif %}
+</div></div></div></div></div></section>
+<script>
+function checkemail(){var emailid=document.getElementById("emailid").value;var http=new XMLHttpRequest();http.onreadystatechange=function(){if(http.readyState===4&&http.status===200){document.getElementById("span1").innerHTML=http.responseText;}};http.open("GET","/getemail?emailid="+encodeURIComponent(emailid),true);http.send();}
+function checkmobile(){var mobile=document.getElementById("mobile").value;var http=new XMLHttpRequest();http.onreadystatechange=function(){if(http.readyState===4&&http.status===200){document.getElementById("s2").innerHTML=http.responseText;}};http.open("GET","/getmobile?mobile="+encodeURIComponent(mobile),true);http.send();}
+function onlychar(){var v=document.getElementById("fullname").value;document.getElementById("s1").innerHTML=/^[a-zA-Z ]+$/.test(v)?"":"Enter letters and spaces only";}
+function checkpwd(){var v=document.getElementById("pwd").value;document.getElementById("s3").innerHTML=/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/.test(v)?"":"Use at least 8 characters with letters and numbers";}
+function validation(){var ok=true;["fullname","mobile","emailid","pwd"].forEach(function(id){if(!document.getElementById(id).value.trim()){ok=false;}});return ok;}
+</script>
+{% endblock %}
